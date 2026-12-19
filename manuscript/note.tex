@@ -1,0 +1,266 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Short periods and failures of square closure in RESOCA 115. Extending Korea Superintelligence Labs’ answers to Formenti and Kamilya},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Cellular automata; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Short periods and failures of square closure\\in RESOCA 115\\[3pt]
+\large Extending Korea Superintelligence Labs' answers to Formenti and Kamilya}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{19 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We extend Korea Superintelligence Labs' negative answers
+(2026, Theorems 6.2 and 6.8) to Formenti and Kamilya's Questions 1 and 2
+(arXiv:2606.13159v1, \S3, p.~97) by determining all finite least periods
+of RESOCA 115 through 36 using cyclic time columns.
+They are $3,6,12,15,27,30$. In particular, the squares of both 3 and 6
+are absent. For arbitrary configurations on the integer line the only
+least periods through 24 are $1,3,6,12,15$.
+\end{abstract}
+
+\section{Two period spectra}
+
+Can every positive multiple of three occur as the least period of a finite
+configuration of RESOCA 115? Is the set of these periods closed under
+squaring? Formenti and Kamilya announced a negative answer to the first
+question on 12 June 2026 \cite[slides 40, 43 and 49]{talk}.
+Korea Superintelligence Labs (KSL) proved both negative answers by
+excluding nine, and also excluded $18,21,24$ for finite configurations
+\cite[pp.~9--11, Theorems 6.2, 6.4 and 6.8]{KSL}. We extend the finite
+calculation to 36 and remove the finiteness assumption through 24. The unrestricted result through 12 is KSL's Theorem~6.6.
+
+Write $s=(x^{-1},x^0)$ for the past and current binary layers on
+$\mathbb Z$. The state is finite if the union of their supports is finite.
+With $\oplus$ denoting addition modulo two, the update $F$ sends
+$(x^{t-1},x^t)$ to $(x^t,x^{t+1})$, where
+\begin{equation}\label{rule}
+ x_i^{t+1}=x_i^{t-1}\oplus f(x_{i-1}^t,x_i^t,x_{i+1}^t),
+ \qquad f(a,b,c)=
+ \begin{cases}1 & b=0,\\ a(1-c)& b=1.\end{cases}
+\end{equation}
+This is equation~(1) on p.~96 with Table~1 on p.~97 of \cite{FK}.
+A return time is a positive $n$ with $F^n s=s$. The period is the least
+return time.
+
+\begin{theorem}\label{main}
+The set of least periods at most 36 for finite states is
+$\{3,6,12,15,27,30\}$. The set of least periods at most 24 for all
+states on $\mathbb Z$ is $\{1,3,6,12,15\}$.
+For arbitrary $s$, returns at $9,18,21,24$ imply returns at $3,6,3,12$,
+respectively. For finite $s$, returns at $33,36$ imply returns at $3,12$,
+respectively.
+\end{theorem}
+
+In particular the obstruction at 18 raised in \cite[\S7, p.~102]{FK}
+persists even for infinite states. The same page reports a nonfinite
+example of period nine. As KSL observe \cite[Remark 6.5]{KSL}, this is
+incompatible with least period on $\mathbb Z$.
+
+\section{Time columns and finite states}
+
+The all-zero state cycles through the uniform pairs $00,01,10$ in order.
+Suppose $s$ vanishes outside $[-M,M]$. At time $t\ge0$ both layers
+agree with the uniform orbit for $|i|>M+t$, by induction using the
+radius-one rule. In particular a return requires $3\mid n$.
+For $3\mid n$, write $B=(010)^{n/3}$ for the current-layer
+word of the uniform orbit starting at time zero. Times in a word are
+read modulo $n$.
+
+For any positive $n$ and an $n$-step return, put $b_t=x_i^t$ at a fixed site and let $a,c$
+be the columns to its left and right. The return identifies $x^{n-1}$
+with $x^{-1}$ and $x^n$ with $x^0$. Hence \eqref{rule} gives
+\begin{equation}\label{edge}
+ b_{t-1}\oplus b_{t+1}=f(a_t,b_t,c_t)\qquad(t\in\mathbb Z/n\mathbb Z).
+\end{equation}
+In particular, the two temporal neighbours of a zero differ.
+Let $W_n$ consist of all length-$n$ binary words satisfying this last
+condition at every zero. On $W_n^2$ draw the edge $(a,b)\to(b,c)$
+exactly when \eqref{edge} holds. For $3\mid n$, let $R_n$ be the set of vertices reachable
+from $z=(B,B)$ that can also reach $z$.
+
+This is the graph of \cite[Proposition 6.1]{KSL}, with time zero at
+the current row. The next observation turns the exclusion test into
+a criterion for occurrence.
+
+\begin{lemma}\label{walk}
+For $3\mid n$, the arrays of time columns of finite states returning at $n$ are exactly
+the walks from $z$ to $z$ extended by $B$ at both ends, up to spatial
+translation. The largest least period among these states is the least
+common multiple $L_n$ of the cyclic periods of the second words in $R_n$.
+\end{lemma}
+
+\begin{proof}
+Beyond $M+n$ on either side all columns equal $B$. Reading overlapping
+pairs from left to right gives the walk. Conversely, the overlap along
+a walk specifies a single sequence of words. Since $z$ has a loop, padding
+gives \eqref{edge} at every site. Rows $n-1$ and $0$ give a finite initial
+pair because $B$ ends and begins with zero. Equation~\eqref{edge}
+then generates the prescribed rows cyclically.
+
+A shift of time fixes the initial pair exactly when it fixes every column.
+Indeed, equality of the pair propagates forward by determinism, and the
+columns include both initial rows. Thus the least period is the least
+common multiple of the column periods. Each vertex of $R_n$ lies on
+a walk from $z$ back to $z$. Concatenating one such walk per vertex
+realizes the full least common multiple, since $R_n$ is finite.
+\end{proof}
+
+\section{Two finite calculations}
+
+For adjacent columns $(a,b)$ let $D_t(b)=b_{t-1}\oplus b_{t+1}$.
+At each time $t$ apply the following two tests.
+\begin{align}
+ D_t(a)&=1-a_t \quad\text{or}\quad (a_t,b_t)=(1,0), \label{left}\\
+ D_t(b)&=1-b_t \quad\text{or}\quad (a_t,b_t)=(1,1). \label{right}
+\end{align}
+They express exactly that some left bit can complete the rule at $a$
+and some right bit can complete it at $b$. Indeed, a zero centre requires
+difference one. A one centre permits difference zero, and permits
+difference one precisely when the left bit is one and the right bit zero.
+Thus neither test discards any pair on a two-sided walk.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For finite states, start at $z$ and generate successors $(b,c)$.
+For each $t$ list the bits $x$ satisfying $f(a_t,b_t,x)=D_t(b)$.
+Build $c$ from these lists in order, starting with all choices for
+$c_0,c_1$. On appending $c_{t+1}$, require \eqref{right} for $(b,c)$
+at $t$. Append $c_0,c_1$ again to check the last and first positions.
+Condition \eqref{left} for $(b,c)$ already follows from the edge.
+This enumerates every possible continuation on a returning walk.
+
+Process each reached pair once, saving all edges. Traverse these edges
+backwards from $z$ to obtain $R_n$. Every walk from $z$ back to $z$
+survives both searches by induction on its length, and the two paths to
+and from any retained vertex concatenate to such a walk.
+For each second word take the first shift in $1,\ldots,n$ fixing it
+and combine these numbers by least common multiple. The resulting
+table is computed by \texttt{verify.py}.
+\[
+\begin{array}{c|rrrrrrrrrrrr}
+n&3&6&9&12&15&18&21&24&27&30&33&36\\
+\hline
+|R_n|&3&27&3&87&18&27&3&87&39&312&3&87\\
+L_n&3&6&3&12&15&6&3&12&27&30&3&12
+\end{array}
+\]
+By Lemma~\ref{walk}, all least periods of states returning at $n$
+divide $L_n$, and $n$ occurs precisely when $L_n=n$.
+
+For arbitrary states, enumerate cyclic strings of letters $(a_t,b_t)$
+satisfying \eqref{left} and \eqref{right}. Start with all two-letter
+prefixes and try the four letters at each extension, testing the middle
+of each completed triple. Repeat the first two letters at the end.
+For $n=1$ take equal initial letters. These tests examine every cyclic
+position and give exactly the permitted pairs.
+
+Now use the deletion rule of \cite[Proposition 6.3]{KSL}. Within the
+current set, join pairs by \eqref{edge} and retain the intersection of
+the sets of edge sources and targets. Repeat until unchanged. Every pair
+on a two-sided walk survives by induction, since its neighbours on the
+walk survive. The following are the cardinalities through stabilization
+and the least common multiple $D$ of the surviving column periods,
+computed by \texttt{allstates.py}.
+\[
+\begin{array}{c|r@{\quad}l|r}
+n&\text{initial}&\text{successive smaller sets}&D\\\hline
+3&16&&3\\
+6&40&34&6\\
+9&124&34,16&3\\
+12&440&94&12\\
+15&1716&136,76,61&15\\
+18&7078&214,70,34&6\\
+21&30053&331,79,16&3\\
+24&129376&646,190,94&12
+\end{array}
+\]
+For every other $1\le n\le24$ only the pair of all-one words remains.
+Every surviving column repeats after $D$ steps, so every state
+returning at $n$ returns at $D$. The finite witnesses above and the
+constant all-one fixed state realize all the values claimed.
+\end{proof}
+
+\section{Consequences}
+
+\begin{corollary}
+For finite $s$, the returns at $3,9,21,33$ are equivalent. They hold
+exactly when $s=(u,u)$ and $u$ has no adjacent ones.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{main} and iteration give the equivalences. With $B=010$
+and $U=111$, the returning pairs at three are $(B,B),(B,U),(U,B)$.
+Indeed, the initial pair of columns $B,B$ forces the next word to
+have middle bit one, leaving only $B,U$ by the zero condition.
+After $B,U$ the right word must have middle bit one, and after $U,U$
+it must equal $U$ forever. After $U,B$ it must again have middle bit
+one. Thus consecutive copies of $U$ cannot occur on a returning walk.
+Conversely, any finite placement of isolated copies of $U$ among
+copies of $B$ satisfies \eqref{edge} since both neighbours of each
+$U$ are $B$, and all words have middle bit one. The initial bits at
+each site for $B$ and $U$ are respectively $00$ or $11$.
+\end{proof}
+
+\begin{corollary}
+Questions 1 and 2 and Question $1^*$ of \cite[pp.~97--98]{FK}
+have negative answers. The first three twin pairs are $(3,6)$,
+$(12,15)$ and $(27,30)$.
+\end{corollary}
+\begin{proof}
+Both $3$ and $6$ occur, but $9$ and $36$ do not. Thus
+$H=\{k\ge1:3k\text{ occurs}\}$ omits $3$ and $12$.
+Reading off consecutive periods at distance three gives precisely
+the displayed pairs through 36.
+\end{proof}
+
+These pairs verify the transitions at $p=3,12$ in Conjecture~1
+of \cite[p.~98]{FK}. The bounded calculation leaves the general
+transition, bounded gaps and thickness (Question~3) and the variable-width
+formulas of \cite[\S6.3]{FK} outside its scope.
+
+\paragraph{Scope.}
+The Lean file
+\href{https://github.com/the-omega-institute/trureturing/blob/a5ca4c0f7ce68d279afa93f02806229344d98be7/D5/S3/StatisticalMechanics/CellularAutomata/FormentiKamilyaRule115.lean}{\texttt{FormentiKamilyaRule115.lean}}
+proves the finite nine-to-three implication in
+\texttt{returns\_three\_of\_returns\_nine} and the negative answer to
+Question~1 in \texttt{result}. The declaration \texttt{result} in
+\href{https://github.com/the-omega-institute/trureturing/blob/e9fda1fe46a5dd1be66f1aa0ad480374d9db6e8e/D5/S3/StatisticalMechanics/CellularAutomata/FormentiKamilyaRule115SquareClosure.lean}{\texttt{FormentiKamilyaRule115SquareClosure.lean}}
+proves the negative answer to Question~2. The graph criterion and the isolated-ones description have
+written proofs. The two spectra and the second square example use
+the finite calculations in Section~3.
+
+\begin{thebibliography}{9}
+\bibitem{FK} Enrico Formenti and Supreeti Kamilya,
+\emph{The Curious Case of Reversible Elementary Second Order Cellular
+Automaton 115}, GASCom 2026, Electronic Proceedings in Theoretical
+Computer Science \textbf{445} (2026), 95--103.
+\href{https://doi.org/10.4204/EPTCS.445.12}{doi:10.4204/EPTCS.445.12}.
+\href{https://arxiv.org/pdf/2606.13159v1}{arXiv:2606.13159v1}.
+\bibitem{talk} Enrico Formenti and Supreeti Kamilya,
+\href{https://drive.google.com/file/d/1hx6IBB-PMt2V27jNU9D13cVALZg_EnSJ/view}{\emph{The curious case of reversible elementary second order cellular automaton 115}},
+GASCom, Malosco, 12 June 2026, slides 40, 43, 49.
+\bibitem{KSL} Korea Superintelligence Labs,
+\href{https://lean.up.railway.app/papers/caperiods-v1.pdf}{\emph{Periods of the reversible second-order cellular automaton RESOCA 115}},
+version 1, 2026, \S6, pp.~9--11.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}
