@@ -5,13 +5,15 @@
 We extend Korea Superintelligence Labs’ negative answers (2026, Theorems 6.2 and 6.8) to Formenti and Kamilya’s Questions 1 and 2 (arXiv:2606.13159v1, §3, p. 97) by determining all finite least periods of RESOCA 115 through 36 using cyclic time columns. They are 3, 6, 12, 15, 27, 30. In particular, the squares of both 3 and 6 are absent. For arbitrary configurations on the integer line the only least periods through 24 are 1, 3, 6, 12, 15.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25417649](https://doi.org/10.5281/zenodo.25417649)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25417648](https://doi.org/10.5281/zenodo.25417648)
 - License: CC-BY-4.0
 - Version: 2
 - Mathesis record: [formenti-kamilya-resoca-115-periods](https://mathesis-omega-research.apps.chrono-ai.fun/papers/formenti-kamilya-resoca-115-periods?version=2)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Short periods and failures of square closure in RESOCA 115. Extending Korea Superintelligence Labs’ answers to Formenti and Kamilya. Mathesis, version 2. https://mathesis-omega-research.apps.chrono-ai.fun/papers/formenti-kamilya-resoca-115-periods?version=2
+Haobo Ma, Wenlin Zhang (2026). Short periods and failures of square closure in RESOCA 115. Extending Korea Superintelligence Labs’ answers to Formenti and Kamilya. Mathesis, version 2. https://doi.org/10.5281/zenodo.25417649
 
 ## Statement progress
 
